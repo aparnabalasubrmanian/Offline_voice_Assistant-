@@ -1,0 +1,29 @@
+{
+  "name": "offline-chatbot-voice",
+  "version": "1.0.0",
+  "description": "Offline-compatible Voice-to-Text chatbot with local speech recognition",
+  "main": "app.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000",
+    "dev": "npx live-server --port=8000"
+  },
+  "keywords": [
+    "chatbot",
+    "voice-recognition",
+    "speech-to-text",
+    "offline",
+    "vosk",
+    "web-speech-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "vosk-browser": "^0.0.7"
+  },
+  "devDependencies": {},
+  "optionalDependencies": {
+    "vosk-browser": "^0.0.7"
+  }
+}
+

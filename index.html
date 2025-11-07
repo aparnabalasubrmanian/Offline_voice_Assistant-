@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Voice Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span id="statusText" class="status-text">Ready</span>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your offline voice assistant. You can type or use voice commands to chat with me.</p>
+                        <button class="speak-btn" aria-label="Speak message" onclick="if(window.textToSpeech) window.textToSpeech.speak('Hello! I\'m your offline voice assistant. You can type or use voice commands to chat with me.');">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <!-- Main Input Area -->
+                <div class="input-area">
+                    <button 
+                        id="micButton" 
+                        class="mic-button" 
+                        aria-label="Toggle microphone"
+                        title="Click to start/stop recording"
+                    >
+                        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                    <input 
+                        type="text"
+                        id="chatInput" 
+                        class="chat-input" 
+                        placeholder="Type your message or use voice input..."
+                    />
+                    <button 
+                        id="sendTextButton" 
+                        class="btn btn-send" 
+                        aria-label="Send message"
+                        title="Send message"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Speech Controls -->
+                <div class="speech-controls">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="autoSpeak" checked>
+                        <span>Auto-speak responses</span>
+                    </label>
+                    <div class="speech-rate-control">
+                        <label for="speechRate">Speech Rate:</label>
+                        <input type="range" id="speechRate" min="0.5" max="2" step="0.1" value="1.0">
+                        <span id="speechRateValue">1.0x</span>
+                    </div>
+                    <button id="stopSpeech" class="btn-stop-speech">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12"></rect>
+                        </svg>
+                        Stop Speech
+                    </button>
+                </div>
+
+                <!-- Recording Indicator -->
+                <div id="recordingIndicator" class="recording-indicator hidden">
+                    <div class="pulse-dot"></div>
+                    <span>Recording... Speak now</span>
+                </div>
+
+                <!-- Error Message Display -->
+                <div id="errorMessage" class="error-message hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="voice-recognition.js"></script>
+    <script src="text-to-speech.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
