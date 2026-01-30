@@ -149,18 +149,7 @@ async function initVosk() {
 }
 ```
 
-## File Structure
 
-```
-.
-├── index.html              # Main HTML structure
-├── styles.css              # Modern UI styling
-├── voice-recognition.js    # Voice recognition module
-├── chatbot.js              # Chatbot message handling
-├── app.js                  # Main application logic
-├── vosk-model-small-en-us-0.15/  # Vosk model (for offline mode)
-└── README.md               # This file
-```
 
 ## Usage Guide
 
@@ -308,4 +297,5 @@ For issues or questions:
 ---
 
 **Note**: The Web Speech API implementation works best in Chrome, Edge, and Safari. For complete offline functionality, integrate Vosk.js as described in the Vosk Integration section.
+
 
